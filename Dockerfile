@@ -30,7 +30,9 @@ RUN set -eux; \
     wget -q https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O /tmp/miniconda.sh; \
     bash /tmp/miniconda.sh -b -p /opt/conda; \
     rm /tmp/miniconda.sh; \
-    /opt/conda/bin/conda install -y -n base -c bioconda annovar; \
+    /opt/conda/bin/conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main; \
+    /opt/conda/bin/conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r; \
+    /opt/conda/bin/conda install -y -n base -c bioconda -c conda-forge annovar; \
     /opt/conda/bin/conda clean -afy; \
     apt-get purge -y --auto-remove wget bzip2; \
     rm -rf /var/lib/apt/lists/*

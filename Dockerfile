@@ -26,9 +26,8 @@ WORKDIR /work
 
 RUN set -eux; \
     apt-get update; \
-    apt-get install -y --no-install-recommends \
-        perl \
-        libpod-perl; \
+    apt-get install -y --no-install-recommends perl; \
+    perl -MPod::Usage -e1; \
     rm -rf /var/lib/apt/lists/*
 
 COPY annovar/ /opt/annovar/
